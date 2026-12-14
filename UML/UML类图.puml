@@ -1,0 +1,84 @@
+@startuml "UML类图"
+
+class User as "用户\nUser" {
+    -id: int
+    -username: string
+    -password: string
+    -phone: string
+    -role: Role
+    +login(username, password): boolean
+    +logout(): void
+    +hasPermission(action: string): boolean
+}
+enum Role as "用户角色\nRole" {
+    CUSTOMER
+    STAFF
+    ADMIN
+}
+class Hotel as "酒店\nHotel" {
+    -id: int
+    -name: string
+    -city: string
+    -address: string
+    -star: int
+    -suspended: boolean
+    +isBookable(): boolean
+}
+class RoomType as "房型\nRoomType" {
+    -id: int
+    -bedType: string
+    -maxOccupancy: int
+    -facilities: string
+    +isAvailable(): boolean
+}
+class Inventory as "库存\nInventory" {
+    -date: Date
+    -stock: int
+    -price: decimal
+    -closed: boolean
+    +decreaseStock(n: int): boolean
+    +increaseStock(n: int): void
+    +isSoldOut(): boolean
+}
+class Booking as "预订\nBooking" {
+    -id: string
+    -checkInDate: Date
+    -checkOutDate: Date
+    -guestCount: int
+    -status: BookingStatus
+    +confirm(): boolean
+    +modify(checkIn: Date, checkOut: Date): boolean
+    +cancel(): boolean
+    +checkIn(): boolean
+    +checkOut(): boolean
+}
+enum BookingStatus as "预订状态\nBookingStatus" {
+    PENDING
+    CONFIRMED
+    CHECKED_IN
+    CHECKED_OUT
+    CANCELLED
+}
+class StatisticsService as "统计服务\nStatisticsService" {
+    +countBookings(hotelId: int): int
+    +occupancyRate(hotelId: int): double
+}
+class OperationLog as "操作日志\nOperationLog" {
+    -operator: string
+    -operationType: string
+    -target: string
+    -time: DateTime
+    -result: boolean
+    +query(time: DateTime, operator: string): List<OperationLog>
+}
+
+User "1" -- "0..*" Booking : creates >
+User "1" -- "0..*" Hotel : manages >
+Hotel "1" -- "1..*" RoomType : contains >
+RoomType "1" -- "1..*" Inventory : has >
+RoomType "1" -- "0..*" Booking : booked_by >
+Booking "1" -- "1" BookingStatus : has >
+Booking "1" -- "0..*" OperationLog : records >
+User "0..*" -- "1" Role : has >
+
+@enduml

@@ -1,0 +1,44 @@
+@startuml "UML用例图"
+left to right direction
+
+actor "顾客\nCustomer" as Customer
+actor "酒店工作人员\nHotel Staff" as Staff
+actor "平台管理员\nPlatform Admin" as Admin
+
+rectangle "酒店预订系统" {
+  usecase "登录" as UC0
+  usecase "查询酒店" as UC1
+  usecase "预订房间" as UC2
+  usecase "修改预订" as UC3
+  usecase "取消预订" as UC4
+  usecase "管理房型" as UC5
+  usecase "管理库存价格" as UC6
+  usecase "确认预订" as UC7
+  usecase "办理入住" as UC8
+  usecase "办理退房" as UC9
+  usecase "管理酒店" as UC10
+  usecase "审核停售停业" as UC11
+  usecase "查看统计" as UC12
+  usecase "查询日志" as UC13
+}
+
+Customer --> UC0
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+
+Staff --> UC0
+Staff --> UC5
+Staff --> UC6
+Staff --> UC7
+Staff --> UC8
+Staff --> UC9
+
+Admin --> UC0
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+
+@enduml

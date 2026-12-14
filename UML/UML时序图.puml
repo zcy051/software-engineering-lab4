@@ -1,0 +1,22 @@
+@startuml "UML时序图"
+
+actor "顾客" as C
+participant "预订模块\nBooking" as BS
+participant "库存\nInventory" as Inv
+participant "预订\nBooking" as B
+participant "日志\nOperationLog" as Log
+
+C -> BS : 提交预订(房型, 日期, 人数)
+BS -> Inv : 校验并扣减库存
+alt 库存充足
+    Inv --> BS : 扣减成功
+    BS -> B : 创建预订(待确认)
+    B --> BS : 返回预订
+    BS -> Log : 记录预订日志
+    BS --> C : 预订成功(待确认)
+else 库存不足
+    Inv --> BS : 库存不足
+    BS --> C : 提示无房
+end
+
+@enduml

@@ -1,0 +1,27 @@
+@startuml "UML包图"
+
+package "用户与权限模块\nUser & Permission" as P1 {
+}
+package "酒店与房型模块\nHotel & RoomType" as P2 {
+}
+package "库存与价格模块\nInventory & Price" as P3 {
+}
+package "查询模块\nSearch" as P4 {
+}
+package "预订模块\nBooking" as P5 {
+}
+package "统计模块\nStatistics" as P6 {
+}
+package "日志模块\nLog" as P7 {
+}
+
+P2 ..> P3 : 维护库存
+P4 ..> P3 : 读取库存价格
+P5 ..> P3 : 校验并扣减库存
+P5 ..> P1 : 校验身份权限
+P6 ..> P5 : 读取预订
+P6 ..> P3 : 读取库存
+P5 ..> P7 : 记录日志
+P1 ..> P7 : 记录日志
+
+@enduml
