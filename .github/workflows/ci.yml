@@ -1,0 +1,38 @@
+name: Hotel Booking System CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ libgtest-dev cppcheck
+
+      - name: Build and run unit tests
+        run: |
+          g++ -std=c++17 -I project test/unit_test.cpp project/models.cpp \
+              -lgtest -lgtest_main -lpthread -o unit_test
+          ./unit_test
+
+      - name: Build and run integration tests
+        run: |
+          g++ -std=c++17 -I project test/integration_test.cpp project/models.cpp \
+              project/store.cpp project/logger.cpp project/user_service.cpp \
+              project/hotel_service.cpp project/booking_service.cpp \
+              -lgtest -lgtest_main -lpthread -o integration_test
+          ./integration_test
+
+      - name: Static analysis with cppcheck
+        run: |
+          cppcheck --enable=warning,performance --quiet project || true
